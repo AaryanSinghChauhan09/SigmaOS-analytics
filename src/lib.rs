@@ -210,6 +210,12 @@ impl Analytics {
     }
 }
 
+impl Default for Analytics {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 fn encode_field(s: &str) -> String {
     s.replace('\\', "\\\\")
         .replace('|', "\\p")
