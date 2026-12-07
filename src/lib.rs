@@ -73,7 +73,11 @@ pub struct Analytics {
 
 impl Analytics {
     pub fn new() -> Self {
-        Self { events: Vec::new(), counters: HashMap::new(), sums: HashMap::new() }
+        Self {
+            events: Vec::new(),
+            counters: HashMap::new(),
+            sums: HashMap::new(),
+        }
     }
 
     pub fn record(&mut self, event: Event) {
@@ -100,14 +104,17 @@ impl Analytics {
     }
 
     pub fn count_by_category(&self, category: &str) -> i64 {
-        self.counters.iter()
+        self.counters
+            .iter()
             .filter(|(k, _)| k.starts_with(&format!("{}:", category)))
             .map(|(_, v)| *v)
             .sum()
     }
 
     pub fn histogram(&self, category: &str, action: &str, bins: usize) -> Vec<(f64, f64, usize)> {
-        let values: Vec<f64> = self.events.iter()
+        let values: Vec<f64> = self
+            .events
+            .iter()
             .filter(|e| e.category == category && e.action == action)
             .filter_map(|e| e.value)
             .collect();
@@ -117,7 +124,11 @@ impl Analytics {
         let min = values.iter().cloned().fold(f64::INFINITY, f64::min);
         let max = values.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
         let range = max - min;
-        let bin_width = if range > 0.0 { range / bins as f64 } else { 1.0 };
+        let bin_width = if range > 0.0 {
+            range / bins as f64
+        } else {
+            1.0
+        };
         let mut counts = vec![0usize; bins];
         for v in values {
             let idx = if range > 0.0 {
@@ -128,8 +139,16 @@ impl Analytics {
             let idx = if idx >= bins { bins - 1 } else { idx };
             counts[idx] += 1;
         }
-        counts.iter().enumerate()
-            .map(|(i, c)| (min + i as f64 * bin_width, min + (i + 1) as f64 * bin_width, *c))
+        counts
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                (
+                    min + i as f64 * bin_width,
+                    min + (i + 1) as f64 * bin_width,
+                    *c,
+                )
+            })
             .collect()
     }
 
@@ -145,7 +164,11 @@ impl Analytics {
                 encode_field(&e.category),
                 encode_field(&e.action),
                 e.value.map(|v| v.to_string()).unwrap_or_default(),
-                e.tags.iter().map(|t| encode_field(t)).collect::<Vec<_>>().join(",")
+                e.tags
+                    .iter()
+                    .map(|t| encode_field(t))
+                    .collect::<Vec<_>>()
+                    .join(",")
             ));
         }
         fs::write(path, out).map_err(|e| AnalyticsError::Io(e.to_string()))
@@ -166,7 +189,9 @@ impl Analytics {
                 let category = decode_field(parts.next().unwrap_or(""));
                 let action = decode_field(parts.next().unwrap_or(""));
                 let value = parts.next().and_then(|v| v.parse::<f64>().ok());
-                let tags: Vec<String> = parts.next().unwrap_or("")
+                let tags: Vec<String> = parts
+                    .next()
+                    .unwrap_or("")
                     .split(',')
                     .filter(|s| !s.is_empty())
                     .map(decode_field)
@@ -186,7 +211,9 @@ impl Analytics {
 }
 
 fn encode_field(s: &str) -> String {
-    s.replace('\\', "\\\\").replace('|', "\\p").replace('\n', "\\n")
+    s.replace('\\', "\\\\")
+        .replace('|', "\\p")
+        .replace('\n', "\\n")
 }
 
 fn decode_field(s: &str) -> String {
@@ -198,7 +225,10 @@ fn decode_field(s: &str) -> String {
                 Some('n') => out.push('\n'),
                 Some('p') => out.push('|'),
                 Some('\\') => out.push('\\'),
-                Some(other) => { out.push('\\'); out.push(other); }
+                Some(other) => {
+                    out.push('\\');
+                    out.push(other);
+                }
                 None => out.push('\\'),
             }
         } else {
