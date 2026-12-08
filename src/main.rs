@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use sigmaos_analytics::{Analytics, Event};
 use std::path::Path;
 

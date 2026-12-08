@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! Event aggregation and analytics for SigmaOS.
 //!
 //! Dependency-free event collection, counters, histograms, and persistence.
