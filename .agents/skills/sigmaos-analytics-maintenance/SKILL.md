@@ -1,6 +1,6 @@
 ---
 name: sigmaos-analytics-maintenance
-description: Maintain SigmaOS-analytics (system): Event aggregation and analytics with counters, histograms, and persistence
+description: "Maintain SigmaOS-analytics (system): Event aggregation and analytics with counters, histograms, and persistence"
 ---
 
 # SigmaOS-analytics Maintenance & Parity Skill
