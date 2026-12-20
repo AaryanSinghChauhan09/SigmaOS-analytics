@@ -1,6 +1,6 @@
 # SigmaOS-analytics
 
-GitHub description is a placeholder; component scope remains unclassified.
+Event aggregation and analytics with counters, histograms, and persistence.
 
 - **Category:** Data Engineering
 - **Engine:** data_engineering
