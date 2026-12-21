@@ -4,7 +4,7 @@ Event aggregation and analytics with counters, histograms, and persistence
 
 ## Component contract
 
-- **Provides:** analytics, event-tracking, metrics
+- **Provides:** `analytics`, `event-tracking`, `metrics`
 - **Maturity:** Implemented
 - **Language:** rust
 
