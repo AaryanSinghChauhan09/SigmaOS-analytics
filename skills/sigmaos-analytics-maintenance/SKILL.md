@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-analytics` code, tests, manifests, or
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "analytics", "event-tracking", "metrics" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline unit tests pass
+- **Next Milestone:** Time-series storage, aggregation windows, and query language
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ 5071e1e; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
