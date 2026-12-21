@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-analytics
 - **Description:** Event aggregation and analytics with counters, histograms, and persistence
-- **Implementation:** Rust crate — 2 source file(s), ~398 LOC
+- **Implementation:** Rust — 3 source file(s), ~415 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
+- **Last commit:** docs(readme): regenerate — Quick start + What's next sections (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
