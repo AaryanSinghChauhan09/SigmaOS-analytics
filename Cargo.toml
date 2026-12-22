@@ -3,7 +3,7 @@ name = "sigmaos-analytics"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS analytics component"
+description = "Event aggregation and analytics with counters, histograms, and persistence"
 
 [lib]
 name = "sigmaos_analytics"
